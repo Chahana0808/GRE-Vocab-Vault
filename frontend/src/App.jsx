@@ -2,8 +2,11 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import axios from 'axios';
 import './App.css';
 
-const API = '/api/words';
-const SESSIONS_API = '/api/sessions';
+// const API = '/api/words';
+// const SESSIONS_API = '/api/sessions';
+
+const API = process.env.REACT_APP_API_URL ? `${process.env.REACT_APP_API_URL}/api/words` : '/api/words';
+const SESSIONS_API = process.env.REACT_APP_API_URL ? `${process.env.REACT_APP_API_URL}/api/sessions` : '/api/sessions';
 
 // ─── Icons ───────────────────────────────────────────────────────────────────
 const Icon = ({ d, size = 16 }) => (
