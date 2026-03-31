@@ -13,6 +13,7 @@ mongoose.connect(process.env.MONGODB_URI)
   .then(() => console.log('✅ MongoDB connected'))
   .catch(err => console.error('❌ MongoDB error:', err));
 
+app.use('/api/auth', require('./routes/auth'));
 app.use('/api/words', require('./routes/words'));
 app.use('/api/sessions', require('./routes/sessions'));
 
